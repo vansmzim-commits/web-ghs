@@ -2,7 +2,7 @@
 /**
  * Plugin Name: GHS Beranda Baru
  * Description: Menampilkan beranda desain baru Global Hospitality Sukabumi (2026). Desain diambil dari GitHub vansmzim-commits/Web-GHS (situs/beranda.html). Admin: ?ghs_beranda=lihat untuk pratinjau, aktifkan / matikan untuk pasang atau kembali ke beranda Oxygen lama, segarkan untuk ambil desain terbaru.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: GHS
  */
 if (!defined('ABSPATH')) exit;
@@ -62,6 +62,7 @@ add_action('template_redirect', function () {
 		if ($a === 'matikan') { update_option('ghsbb_aktif', 0); wp_safe_redirect(home_url('/')); exit; }
 		if ($a === 'segarkan') { delete_transient('ghsbb_html'); delete_transient('ghsbb_kerangka'); ghsbb_kerangka(); ghsbb_html(true); wp_safe_redirect(home_url('/?ghs_beranda=lihat')); exit; }
 		if ($a === 'lihat') { if (ghsbb_tampil()) exit; }
+		if ($a === 'tarik-blog') { wp_die('<pre>' . esc_html(print_r(ghsbb_tarik_blog(true), true)) . '</pre>', 'Tarik blog GHS'); }
 	}
 	if (get_option('ghsbb_aktif') && is_front_page() && !is_paged() && !isset($_GET['s']) && !isset($_GET['p']) && !isset($_GET['page_id'])) {
 		if (ghsbb_tampil()) exit;
@@ -103,4 +104,65 @@ add_action('wp_footer', function () {
 	echo '<template id="ghsbb-hdr">' . ghsbb_bagian('header') . '</template><script>(function(){if(!document.querySelector(".ghs-h")){var t=document.getElementById("ghsbb-hdr");document.body.insertBefore(t.content.cloneNode(true),document.body.firstChild);}})();</script>';
 	echo ghsbb_bagian('footer');
 }, 1);
+
+/* Blog otomatis: tarik artikel siap dari n8n Pilarmas, terbitkan di sini (tanpa password WordPress di n8n) */
+function ghsbb_n8n() { return 'https://n8n.pilarmas.online/webhook/'; }
+add_filter('cron_schedules', function ($j) { $j['ghsbb_15menit'] = array('interval' => 900, 'display' => 'Tiap 15 menit (GHS)'); return $j; });
+add_action('init', function () { if (!wp_next_scheduled('ghsbb_cek_blog')) wp_schedule_event(time() + 60, 'ghsbb_15menit', 'ghsbb_cek_blog'); });
+add_action('ghsbb_cek_blog', function () { ghsbb_tarik_blog(false); });
+function ghsbb_foto_acak() {
+	$p = get_posts(array('numberposts' => 40, 'post_status' => 'publish', 'fields' => 'ids'));
+	$ids = array();
+	foreach ($p as $i => $id) { $t = (int) get_post_thumbnail_id($id); if ($t) $ids[] = array($i, $t); }
+	$baru = array(); $pilih = array();
+	foreach ($ids as $x) { if ($x[0] < 7) $baru[$x[1]] = 1; }
+	foreach ($ids as $x) { if (!isset($baru[$x[1]])) $pilih[$x[1]] = 1; }
+	$pilih = array_keys($pilih);
+	if (!$pilih) { foreach ($ids as $x) $pilih[] = $x[1]; }
+	return $pilih ? $pilih[array_rand($pilih)] : 0;
+}
+function ghsbb_tarik_blog($paksa) {
+	if (!$paksa && (int) wp_date('G') < 7) return 'Belum jam 07.00 WIB';
+	if (get_transient('ghsbb_tarik_kunci')) return 'Sedang berjalan';
+	set_transient('ghsbb_tarik_kunci', 1, 300);
+	$hasil = array();
+	$r = wp_remote_get(ghsbb_n8n() . 'ghs-blog-siap', array('timeout' => 30));
+	if (is_wp_error($r)) { delete_transient('ghsbb_tarik_kunci'); return 'Gagal menghubungi n8n: ' . $r->get_error_message(); }
+	$d = json_decode(wp_remote_retrieve_body($r), true);
+	$list = isset($d['articles']) && is_array($d['articles']) ? $d['articles'] : array();
+	if (!$list) $hasil[] = 'Tidak ada artikel siap';
+	$admin = get_users(array('role' => 'administrator', 'number' => 1, 'fields' => 'ID'));
+	foreach ($list as $a) {
+		$slug = sanitize_title(isset($a['slug']) ? $a['slug'] : $a['title']);
+		if (!$slug || empty($a['title']) || empty($a['content'])) continue;
+		$ada = get_posts(array('name' => $slug, 'post_type' => 'post', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids'));
+		if ($ada) {
+			$pid = $ada[0];
+		} else {
+			$kat = array_filter(array_map('intval', explode(',', (string) $a['kategori'])));
+			kses_remove_filters();
+			$pid = wp_insert_post(array(
+				'post_title' => wp_strip_all_tags($a['title']),
+				'post_content' => $a['content'],
+				'post_excerpt' => isset($a['excerpt']) ? $a['excerpt'] : '',
+				'post_name' => $slug,
+				'post_status' => 'publish',
+				'post_type' => 'post',
+				'post_author' => $admin ? (int) $admin[0] : 1,
+				'post_category' => $kat ? $kat : array(5),
+			), true);
+			kses_init_filters();
+			if (is_wp_error($pid)) { $hasil[] = 'Gagal: ' . $pid->get_error_message(); continue; }
+			$foto = !empty($a['featured_media']) && get_post((int) $a['featured_media']) ? (int) $a['featured_media'] : ghsbb_foto_acak();
+			if ($foto) set_post_thumbnail($pid, $foto);
+			if (!empty($a['excerpt'])) update_post_meta($pid, 'rank_math_description', $a['excerpt']);
+			if (!empty($a['kata_kunci'])) update_post_meta($pid, 'rank_math_focus_keyword', $a['kata_kunci']);
+		}
+		$link = get_permalink($pid);
+		wp_remote_post(ghsbb_n8n() . 'ghs-blog-terbit', array('timeout' => 20, 'headers' => array('Content-Type' => 'application/json'), 'body' => wp_json_encode(array('artikel_id' => $a['id'], 'post_id' => $pid, 'link' => $link))));
+		$hasil[] = 'Terbit: ' . $a['title'] . ' -> ' . $link;
+	}
+	delete_transient('ghsbb_tarik_kunci');
+	return $hasil;
+}
 }
