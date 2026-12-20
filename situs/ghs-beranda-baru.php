@@ -1,3 +1,11 @@
+<?php
+/**
+ * Plugin Name: GHS Beranda Baru
+ * Description: Menampilkan beranda desain baru Global Hospitality Sukabumi (2026). Desain diambil dari GitHub vansmzim-commits/Web-GHS (situs/beranda.html). Admin: ?ghs_beranda=lihat untuk pratinjau, aktifkan / matikan untuk pasang atau kembali ke beranda Oxygen lama, segarkan untuk ambil desain terbaru.
+ * Version: 1.0.0
+ * Author: GHS
+ */
+if (!defined('ABSPATH')) exit;
 
 /* ==== GHS Beranda Baru (desain 2026) ====
  * Sumber desain: github.com/vansmzim-commits/Web-GHS (situs/beranda.html)
