@@ -49,4 +49,16 @@ mark(cookieLang());
  document.cookie='googtrans='+v+';path=/'+x;document.cookie='googtrans='+v+';path=/;domain=.'+d+x;location.reload();});});
 })();
 </script>
+<script>
+/* Semua tombol WhatsApp ke admin 0811-911-2025 */
+(function(){
+var WA='https://wa.me/628119112025?text='+encodeURIComponent('Halo GHS, saya mau info program perhotelan');
+function isWa(a){var h=a.getAttribute('href')||'';return /konektor\.id\/wa|wa\.me\/|api\.whatsapp\.com|whatsapp\.com\/send|wa\.link/i.test(h);}
+function fix(a){var h=a.getAttribute('href')||'';if(/wa\.me\/628119112025/.test(h))return;var t='';var m=h.match(/[?&]text=([^&]*)/);if(m){try{t=decodeURIComponent(m[1].replace(/\+/g,' ')).replace(/\s*\[K-[^\]]*\]\s*/g,'').replace(/\s*\(WEB\)\s*/g,'')}catch(e){}}a.setAttribute('href',t?'https://wa.me/628119112025?text='+encodeURIComponent(t):WA);}
+function semua(){[].forEach.call(document.querySelectorAll('a[href]'),function(a){if(isWa(a))fix(a)});}
+semua();document.addEventListener('DOMContentLoaded',semua);window.addEventListener('load',function(){semua();setTimeout(semua,800);setTimeout(semua,2500);});
+['pointerdown','touchstart','mousedown','click','auxclick','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(a&&isWa(a))fix(a);},true);});
+try{new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes'&&m.target.tagName==='A'&&isWa(m.target))fix(m.target);});}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['href']});}catch(e){}
+})();
+</script>
 <!--BAGIAN:selesai-->
