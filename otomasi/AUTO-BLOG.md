@@ -27,3 +27,8 @@ Isi baris baru di tabel `ghs_blog_topik`: urutan, kata_kunci, ide_judul, sudut, 
 ## Perlu disiapkan
 - Credential n8n **WordPress GHS**: username admin + Application Password (WP Admin > Users > Profile > Application Passwords).
 - Nonaktifkan plugin "GHS Auto Blog" supaya tidak terbit dobel.
+
+## Perubahan 20 Des 2026: tanpa password WordPress
+- **GH · Auto Blog Harian** (S5ptg1UXmyorpCd1, aktif): 06.15 WIB AI (Google Gemini, models/gemini-3-flash-preview) menulis artikel, disimpan di tabel n8n **ghs_blog_artikel** (R0Rr9FpH0tyV6oBj) status `siap`. Kunci OpenRouter lama habis kuota ($5).
+- **GH · Blog Feed WordPress** (iiY8Qm4DexLCVXP3, aktif): webhook GET `/webhook/ghs-blog-siap` (artikel siap yang tanggalnya sudah lewat) dan POST `/webhook/ghs-blog-terbit` (WordPress lapor sudah terbit → tandai tabel, kabari Telegram owner & grup GHS).
+- Plugin WordPress **GHS Beranda Baru 1.2.0** menarik artikel tiap 15 menit (wp-cron) mulai 07.00 WIB, menerbitkan, pasang foto utama & meta Rank Math. Tes manual: `?ghs_beranda=tarik-blog` (admin).
