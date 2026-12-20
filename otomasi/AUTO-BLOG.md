@@ -32,3 +32,6 @@ Isi baris baru di tabel `ghs_blog_topik`: urutan, kata_kunci, ide_judul, sudut, 
 - **GH · Auto Blog Harian** (S5ptg1UXmyorpCd1, aktif): 06.15 WIB AI (Google Gemini, models/gemini-3-flash-preview) menulis artikel, disimpan di tabel n8n **ghs_blog_artikel** (R0Rr9FpH0tyV6oBj) status `siap`. Kunci OpenRouter lama habis kuota ($5).
 - **GH · Blog Feed WordPress** (iiY8Qm4DexLCVXP3, aktif): webhook GET `/webhook/ghs-blog-siap` (artikel siap yang tanggalnya sudah lewat) dan POST `/webhook/ghs-blog-terbit` (WordPress lapor sudah terbit → tandai tabel, kabari Telegram owner & grup GHS).
 - Plugin WordPress **GHS Beranda Baru 1.2.0** menarik artikel tiap 15 menit (wp-cron) mulai 07.00 WIB, menerbitkan, pasang foto utama & meta Rank Math. Tes manual: `?ghs_beranda=tarik-blog` (admin).
+
+## Foto utama artikel (20 Des 2026)
+Dipilih otomatis dari foto asli GHS (bank Drive "FOTO KEGIATAN GHS PILIHAN" yang sudah diunggah ke Media WordPress), sesuai tema kata kunci + judul. ID lampiran per tema ada di node "Siapkan Brief Artikel" (BANK). Foto yang dipakai 12 artikel terakhir dihindari. Foto bertanda "Mix AI" tidak dipakai. Tambah foto baru: unggah ke Media WordPress, lalu tambahkan ID-nya ke tema yang cocok.
