@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--WP_HEAD-->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F9FC}
+a{color:inherit}a:hover{color:#E8503A}
+a:focus-visible,button:focus-visible{outline:3px solid #E8503A;outline-offset:3px}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+@keyframes rv{from{opacity:0;transform:translateY(44px) scale(.98)}}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@keyframes kb{to{transform:scale(1.07)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slf{0%{opacity:0}4%,25%{opacity:1}30%,100%{opacity:0}}
+@keyframes slz{0%{transform:scale(1.12)}30%,100%{transform:scale(1)}}
+@keyframes slb{0%{transform:scaleX(0)}25%{transform:scaleX(1)}26%,100%{transform:scaleX(0)}}
+.sl{position:absolute;inset:0;opacity:0;animation:slf 20s infinite}.sl:first-child{opacity:1}
+.slk{animation:slz 20s ease-out infinite}
+.sc{position:absolute;left:0;top:0;opacity:0;animation:slf 20s infinite}.sc:first-child{opacity:1}
+.sb{transform-origin:left;transform:scaleX(0);animation:slb 20s linear infinite}
+.up{animation:up .9s cubic-bezier(.16,1,.3,1) both}.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.45s}
+.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+.fl{animation:fl 5s ease-in-out infinite}.fl2{animation:fl 6s ease-in-out 1s infinite}
+.kb{animation:kb 14s ease-in-out infinite alternate}
+.mq{animation:mq 50s linear infinite}.mq:hover{animation-play-state:paused}
+.wa{animation:pulse 2s infinite}
+.card{transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s}.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(15,43,76,.12)}
+.zc{overflow:hidden}.zc img{transition:transform .9s cubic-bezier(.16,1,.3,1)}.card:hover .zc img,.ph:hover img{transform:scale(1.08)}
+.ph{position:relative;overflow:hidden;border-radius:16px}.ph img{transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.ph span{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(15,43,76,.82);color:#FFF;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px;transform:translateY(8px);opacity:.92;transition:transform .4s,opacity .4s}.ph:hover span{transform:none;opacity:1}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}.mm{display:none}.mm summary::-webkit-details-marker{display:none}.jc{display:grid;grid-template-columns:42% 1fr}@media (max-width:860px){.nv,.wab{display:none!important}.mm{display:block}}@media (max-width:520px){.jc{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.lg{border:0;border-radius:999px;padding:6px 11px;cursor:pointer;font:inherit;background:transparent;color:#5A6B82}.lg[aria-pressed="true"]{background:#0F2B4C;color:#FFFFFF}
+.fq{border-radius:16px;overflow:hidden;background:#F7F9FC;border:1px solid #F7F9FC;transition:background .3s,box-shadow .3s}
+.fq[open]{background:#FFFFFF;box-shadow:0 14px 30px rgba(15,43,76,.1);border-color:#E6EBF2}
+.fq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;color:#0F2B4C;font-family:Outfit,sans-serif;font-size:17px;font-weight:600;padding:18px 20px;cursor:pointer;min-height:44px}
+.fq summary::-webkit-details-marker{display:none}
+.fi{flex-shrink:0;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background:#FFFFFF;color:#0F2B4C;transition:transform .35s,background .3s}
+.fq[open] .fi{background:#E8503A;color:#FFF;transform:rotate(45deg)}
+.fq p{margin:0;padding:0 20px 20px;font-size:15px;line-height:1.7;color:#5A6B82;animation:up .6s cubic-bezier(.16,1,.3,1) both}
+#lb{position:fixed;inset:0;z-index:99999;background:rgba(8,20,38,.9);display:flex;align-items:center;justify-content:center;padding:24px;animation:lbIn .3s ease}#lb[hidden]{display:none}
+#lb figure{margin:0;max-width:min(1000px,100%);text-align:center}#lbi{max-width:100%;max-height:78vh;border-radius:16px;display:block;margin:0 auto;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+#lbc{margin-top:14px;color:#FFFFFF;font-size:15px;font-weight:600}.lbb{margin-top:14px;display:flex;gap:10px;justify-content:center}
+.lbb button{background:#FFFFFF;color:#0F2B4C;border:0;border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;font:600 15px Inter,sans-serif}#lbx{background:#E8503A!important;color:#FFFFFF!important}
+.ph[data-g]{cursor:zoom-in}
+html{scroll-behavior:smooth}#ghs-beranda section[id]{scroll-margin-top:16px}
+</style>
+</head>
+<body class="ghs-beranda-baru">
+<!--WP_BODY_OPEN-->
+<div id="ghs-beranda"><div style="font-family:Inter,system-ui,sans-serif;color:#0F2B4C;background:#F7F9FC;overflow:hidden;position:relative">
+
+<!-- NAV -->
+<header style="background:#FFFFFF;box-shadow:0 2px 16px rgba(15,43,76,.06);position:relative;z-index:5">
+<div style="max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<a href="#top"><img src="{{FOTO}}lama/logo.png" alt="Logo Global Hospitality" style="width:62px;height:40px;object-fit:contain;display:block"></a>
+<nav class="nv" aria-label="Menu utama" style="display:flex;gap:26px;font-size:15px;font-weight:500"><a href="#top" style="text-decoration:none;color:#E8503A">Beranda</a><a href="https://kerjakeluarnegeri.com/tentang/" style="text-decoration:none">Tentang Kami</a><a href="#jurusan" style="text-decoration:none">Program</a><a href="#fasilitas" style="text-decoration:none">Fasilitas</a><a href="https://kerjakeluarnegeri.com/karir/" style="text-decoration:none">Karir</a><a href="https://kerjakeluarnegeri.com/testimoni/" style="text-decoration:none">Testimoni</a><a href="https://kerjakeluarnegeri.com/pendaftaran/" style="text-decoration:none">Pendaftaran</a><a href="#artikel" style="text-decoration:none">Blog</a><a href="#kontak" style="text-decoration:none">Kontak</a></nav>
+<div style="display:flex;align-items:center;gap:10px"><div role="group" aria-label="Pilih bahasa" style="display:flex;background:#F2F5FA;border-radius:999px;padding:3px;font-size:13px;font-weight:700"><button type="button" class="lg" data-l="id" aria-pressed="true">ID</button><button type="button" class="lg" data-l="en" aria-pressed="false">EN</button></div><a href="https://wa.me/628119112025?text=Halo%20GHS%2C%20saya%20mau%20info%20program%20perhotelan" style="background:#25D366;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;padding:11px 20px;border-radius:999px;white-space:nowrap">Chat WA</a><details class="mm"><summary aria-label="Buka menu" style="list-style:none;cursor:pointer;width:44px;height:44px;border-radius:12px;background:#F2F5FA;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#0F2B4C" stroke-width="2.2" stroke-linecap="round"/></svg></summary><nav aria-label="Menu HP" style="position:absolute;left:16px;right:16px;top:68px;background:#FFFFFF;border-radius:18px;box-shadow:0 18px 40px rgba(15,43,76,.18);padding:10px;display:flex;flex-direction:column"><a href="#top" style="text-decoration:none;color:#0F2B4C;font-size:16px;font-weight:500;padding:12px 14px;border-radius:10px">Beranda</a><a href="https://kerjakeluarnegeri.com/tentang/" style="text-decoration:none;color:#0F2B4C;font-size:16px;font-weight:500;padding:12px 14px;border-radius:10px">Tentang Kami</a><a href="#jurusan" style="text-decoration:none;color:#0F2B4C;font-size:16px;font-weight:500;padding:12px 14px;border-radius:10px">Program</a><a href="#fasilitas" style="text-decoration:none;color:#0F2B4C;font-size:16px;font-weight:500;padding:12px 14px;border-radius:10px">Fasilitas</a><a href="https://kerjakeluarnegeri.com/karir/" style="text-decoration:none;color:#0F2B4C;font-size:16px;font-weight:500;padding:12px 14px;border-radius:10px">Karir</a><a href="https://kerjakeluarnegeri.com/testimoni/" style="text-decoration:none;color:#0F2B4C;font-size:16px;font-weight:500;padding:12px 14px;border-radius:10px">Testimoni</a><a href="https://kerjakeluarnegeri.com/pendaftaran/" style="text-decoration:none;color:#0F2B4C;font-size:16px;font-weight:500;padding:12px 14px;border-radius:10px">Pendaftaran</a><a href="#artikel" style="text-decoration:none;color:#0F2B4C;font-size:16px;font-weight:500;padding:12px 14px;border-radius:10px">Blog</a><a href="#kontak" style="text-decoration:none;color:#0F2B4C;font-size:16px;font-weight:500;padding:12px 14px;border-radius:10px">Kontak</a></nav></details></div>
+</div>
+</header>
+
+<!-- HERO -->
+<section id="top" style="background:linear-gradient(180deg,#FFFFFF,#F7F9FC)">
+<div style="max-width:1200px;margin:0 auto;padding:48px 24px 40px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 440px;min-width:0">
+<p class="up" style="margin:0;display:inline-flex;align-items:center;gap:8px;background:#FDEEEB;color:#C43A26;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600">Pelatihan perhotelan &amp; kapal pesiar di Sukabumi</p>
+<h1 class="up d1" style="margin:18px 0 0;font-size:clamp(32px,3.4vw,46px);line-height:1.15;font-weight:800;letter-spacing:-.01em">Dari Sukabumi, siap kerja di <span style="color:#E8503A">hotel &amp; kapal pesiar</span> internasional</h1>
+<p class="up d2" style="margin:16px 0 0;font-size:16px;line-height:1.7;color:#5A6B82;max-width:520px">Belajar dari nol, termasuk bahasa Inggris. 6 bulan pelatihan di lab bertema hotel bintang 5, 6 bulan magang, lalu didampingi sampai proses penempatan kerja.</p>
+<div class="up d3" style="margin-top:26px;display:flex;flex-wrap:wrap;gap:12px"><a href="https://wa.me/628119112025?text=Halo%20GHS%2C%20saya%20mau%20info%20program%20perhotelan" style="background:#0F2B4C;color:#FFFFFF;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:999px;font-size:15px;box-shadow:0 10px 24px rgba(15,43,76,.22)">Konsultasi gratis via WhatsApp</a><a href="#jurusan" style="background:#E8503A;color:#FFFFFF;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:999px;font-size:15px;box-shadow:0 10px 24px rgba(232,80,58,.28)">Lihat Program</a></div>
+<div class="up d4" style="margin-top:26px;display:flex;align-items:center;gap:14px;font-size:14px;color:#3B4D66">
+<span style="display:flex"><img src="{{FOTO}}asli-olah/magang.jpg" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #FFFFFF"><img src="{{FOTO}}asli-olah/alumni.jpg" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #FFFFFF;margin-left:-12px"><img src="{{FOTO}}asli-olah/fnb.jpg" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #FFFFFF;margin-left:-12px"><img src="{{FOTO}}asli-olah/barista.jpg" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #FFFFFF;margin-left:-12px"></span>
+<span>Alumni GHS sudah magang &amp; kerja di <b>Malaysia</b>, <b>Türkiye</b>, dan <b>Australia</b></span>
+</div>
+</div>
+<div class="up d2" style="flex:1 1 460px;min-width:0;max-width:560px;margin:0 auto;position:relative">
+<div aria-hidden="true" style="position:absolute;right:-16px;top:-16px;width:70%;height:70%;border-radius:28px;background:#0F2B4C"></div>
+<div aria-hidden="true" style="position:absolute;left:-16px;bottom:-16px;width:40%;height:40%;border-radius:24px;background:#FDEEEB"></div>
+<div role="img" aria-label="Slideshow foto asli kegiatan siswa GHS" style="position:relative;aspect-ratio:5/4.6;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(15,43,76,.28);background:#0F2B4C">
+<div class="sl" style="animation-delay:0s"><img class="slk" src="{{FOTO}}asli-olah/tablemanner.jpg" alt="Siswa GHS praktik table manner di restoran" style="width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;animation-delay:0s"></div><div class="sl" style="animation-delay:5s"><img class="slk" src="{{FOTO}}asli-olah/thai1.jpg" alt="Siswa GHS dan keluarga di bandara saat pemberangkatan internship ke Thailand" style="width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block;animation-delay:5s"></div><div class="sl" style="animation-delay:10s"><img class="slk" src="{{FOTO}}asli-olah/foodprod.jpg" alt="Chef mendemokan flambé di dapur praktik GHS" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;animation-delay:10s"></div><div class="sl" style="animation-delay:15s"><img class="slk" src="{{FOTO}}asli-olah/mitra.jpg" alt="Siswa GHS berseragam bersama perwakilan pemberi kerja dari Turki" style="width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block;animation-delay:15s"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,43,76,0) 55%,rgba(15,43,76,.78))"></div>
+<div style="position:absolute;left:20px;right:20px;bottom:18px;color:#FFFFFF">
+<div style="position:relative;height:50px;font-family:Outfit,sans-serif;font-size:18px;font-weight:600"><span class="sc" style="animation-delay:0s"><span style="display:block;font-family:Inter,sans-serif;font-size:12px;font-weight:700;color:#FFFFFF;margin-bottom:4px">Kegiatan siswa</span>Praktik table manner fine dining</span><span class="sc" style="animation-delay:5s"><span style="display:block;font-family:Inter,sans-serif;font-size:12px;font-weight:700;color:#FFD25E;margin-bottom:4px">Lolos seleksi</span>Berangkat internship ke Thailand</span><span class="sc" style="animation-delay:10s"><span style="display:block;font-family:Inter,sans-serif;font-size:12px;font-weight:700;color:#FFFFFF;margin-bottom:4px">Kegiatan siswa</span>Praktik dapur bersama chef</span><span class="sc" style="animation-delay:15s"><span style="display:block;font-family:Inter,sans-serif;font-size:12px;font-weight:700;color:#FFD25E;margin-bottom:4px">Lolos kerja</span>Siswa GHS diterima kerja di Turki</span></div>
+<div style="margin-top:10px;display:flex;gap:6px"><span style="flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden"><span class="sb" style="display:block;height:100%;background:#FFFFFF;animation-delay:0s"></span></span><span style="flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden"><span class="sb" style="display:block;height:100%;background:#FFFFFF;animation-delay:5s"></span></span><span style="flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden"><span class="sb" style="display:block;height:100%;background:#FFFFFF;animation-delay:10s"></span></span><span style="flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden"><span class="sb" style="display:block;height:100%;background:#FFFFFF;animation-delay:15s"></span></span></div>
+</div>
+<span style="position:absolute;left:16px;top:16px;background:rgba(255,255,255,.92);color:#0F2B4C;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600">Foto asli siswa &amp; alumni GHS</span>
+</div>
+<div class="fl" style="position:absolute;right:-12px;top:44%;background:#FFFFFF;border-radius:16px;padding:12px 14px;box-shadow:0 18px 36px rgba(15,43,76,.18);font-size:13px;line-height:1.35"><b style="font-family:Outfit;font-size:20px;color:#E8503A">6+6</b><br>bulan belajar<br>&amp; magang</div>
+</div>
+</div>
+<!-- untuk orang tua -->
+<div style="max-width:1200px;margin:0 auto;padding:24px 24px 64px">
+<div class="up d4" style="background:#FFFFFF;border:1px solid #E6EBF2;border-radius:20px;padding:18px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;box-shadow:0 12px 30px rgba(15,43,76,.06)">
+<div style="display:flex;gap:12px;align-items:center"><span style="width:42px;height:42px;flex-shrink:0;border-radius:12px;background:#EAF0F8;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" fill="none" stroke="#0F2B4C" stroke-width="2"></path><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#E8503A" stroke-width="2.2" stroke-linecap="round"></path></svg></span><span style="font-size:13px;line-height:1.4;color:#5A6B82"><b style="color:#0F2B4C;font-size:14px">Lembaga resmi sejak 2022</b><br>SK Kemenkumham &amp; rekomendasi Disnaker</span></div>
+<div style="display:flex;gap:12px;align-items:center"><span style="width:42px;height:42px;flex-shrink:0;border-radius:12px;background:#EAF0F8;display:flex;align-items:center;justify-content:center"><img src="{{FOTO}}lama/ic-penyaluran.png" alt="" style="width:18px;height:auto"></span><span style="font-size:13px;line-height:1.4;color:#5A6B82"><b style="color:#0F2B4C;font-size:14px">Mitra Manning Agency</b><br>berizin SIUPPAK</span></div>
+<div style="display:flex;gap:12px;align-items:center"><span style="width:42px;height:42px;flex-shrink:0;border-radius:12px;background:#EAF0F8;display:flex;align-items:center;justify-content:center"><img src="{{FOTO}}lama/ic-dokumen.png" alt="" style="width:26px;height:auto"></span><span style="font-size:13px;line-height:1.4;color:#5A6B82"><b style="color:#0F2B4C;font-size:14px">Didampingi A sampai Z</b><br>CV, interview, dokumen</span></div>
+<div style="display:flex;gap:12px;align-items:center"><span style="width:42px;height:42px;flex-shrink:0;border-radius:12px;background:#EAF0F8;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="#0F2B4C" stroke-width="2"></rect><path d="M3 10h18" stroke="#0F2B4C" stroke-width="2"></path><circle cx="16.5" cy="15" r="1.6" fill="#E8503A"></circle></svg></span><span style="font-size:13px;line-height:1.4;color:#5A6B82"><b style="color:#0F2B4C;font-size:14px">Biaya bisa dicicil</b><br>lewat SPP bulanan</span></div>
+</div>
+</div>
+</section>
+
+<!-- KENAPA SEKARANG -->
+<section style="max-width:1200px;margin:0 auto;padding:80px 24px">
+<div class="rv" style="text-align:center"><p style="margin:0;font-size:13px;font-weight:600;color:#E8503A">Kenapa harus mulai sekarang</p><h2 style="margin:8px 0 0;font-size:clamp(26px,2.4vw,34px);line-height:1.2;font-weight:700">Tentukan masa depan karirmu</h2></div>
+<div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+<div class="rv card" style="background:#FFFFFF;border:1px solid #E6EBF2;border-radius:20px;padding:28px"><p style="margin:0;font-size:13px;font-weight:600;color:#8A97A8">Kalau tidak diambil</p><h3 style="margin:6px 0 16px;font-size:21px;font-weight:700">Stagnan di pekerjaan yang sama</h3>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.55;color:#5A6B82">
+<li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="11" fill="#F1F3F6"></circle><path d="M8 8l8 8M16 8l-8 8" stroke="#8A97A8" stroke-width="2.2" stroke-linecap="round"></path></svg>Kerja serabutan atau di pabrik tanpa jenjang karir jelas</li>
+<li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="11" fill="#F1F3F6"></circle><path d="M8 8l8 8M16 8l-8 8" stroke="#8A97A8" stroke-width="2.2" stroke-linecap="round"></path></svg>Gaji lokal yang segitu-segitu saja tiap bulan</li>
+<li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="11" fill="#F1F3F6"></circle><path d="M8 8l8 8M16 8l-8 8" stroke="#8A97A8" stroke-width="2.2" stroke-linecap="round"></path></svg>Sulit menemukan pelatihan yang terarah dan sesuai kebutuhan industri</li>
+</ul></div>
+<div class="rv card" style="background:#0F2B4C;color:#FFFFFF;border-radius:20px;padding:28px;position:relative;overflow:hidden"><div aria-hidden="true" style="position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(232,80,58,.3)"></div><p style="margin:0;font-size:13px;font-weight:600;color:#F4A598;position:relative">Dengan Global Hospitality</p><h3 style="margin:6px 0 16px;font-size:21px;font-weight:700;position:relative">Jalur karir yang jelas &amp; terukur</h3>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.55;color:#D3DDEB;position:relative">
+<li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="11" fill="#E8503A"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round"></path></svg>Pelatihan siap kerja hotel &amp; kapal pesiar, standar industri</li>
+<li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="11" fill="#E8503A"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round"></path></svg>Potensi penghasilan dalam USD di kapal pesiar internasional</li>
+<li style="display:flex;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="11" fill="#E8503A"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round"></path></svg>Pembelajaran terstruktur di pusat pelatihan yang berorientasi karier</li>
+</ul></div>
+</div>
+</section>
+
+<!-- JURUSAN -->
+<section id="jurusan" style="background:#FFFFFF">
+<div style="max-width:1200px;margin:0 auto;padding:80px 24px">
+<div class="rv" style="text-align:center"><p style="margin:0;font-size:13px;font-weight:600;color:#E8503A">Ringkasan program</p><h2 style="margin:8px 0 0;font-size:clamp(26px,2.4vw,34px);line-height:1.2;font-weight:700">Jurusan paling diminati</h2></div>
+<div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px">
+<article class="rv card jc" style="background:#FFFFFF;border:1px solid #E6EBF2;border-radius:22px;overflow:hidden"><div class="zc jci" style="position:relative;aspect-ratio:4/5"><img src="{{FOTO}}asli-olah/fnb.jpg" alt="Siswi GHS melayani tamu restoran" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:14px;top:14px;background:#FFFFFF;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600">Food &amp; Beverage</span></div><div style="padding:28px 26px;display:flex;flex-direction:column;justify-content:center"><h3 style="margin:0;font-size:20px;line-height:1.3;font-weight:700">Food &amp; Beverage Department</h3><p style="margin:12px 0 0;font-size:15px;line-height:1.65;color:#5A6B82">Standar pelayanan restoran fine dining, pengetahuan produk F&amp;B (wine, flambé), hingga etika interaksi tamu VIP.</p><a href="https://kerjakeluarnegeri.com/program/" style="display:inline-block;margin-top:18px;font-size:14px;font-weight:600;color:#E8503A;text-decoration:none">Pelajari lebih lanjut</a></div></article>
+<article class="rv card jc" style="background:#FFFFFF;border:1px solid #E6EBF2;border-radius:22px;overflow:hidden"><div class="zc jci" style="position:relative;aspect-ratio:4/5"><img src="{{FOTO}}asli-olah/hk-45.jpg" alt="Siswa praktik housekeeping merapikan tempat tidur" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;left:14px;top:14px;background:#FFFFFF;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600">Housekeeping</span></div><div style="padding:28px 26px;display:flex;flex-direction:column;justify-content:center"><h3 style="margin:0;font-size:20px;line-height:1.3;font-weight:700">Housekeeping Department</h3><p style="margin:12px 0 0;font-size:15px;line-height:1.65;color:#5A6B82">Modul intensif tata graha, manajemen waktu penataan kamar (make-up room), towel art, dan standar kebersihan sanitasi USPH.</p><a href="https://kerjakeluarnegeri.com/program/" style="display:inline-block;margin-top:18px;font-size:14px;font-weight:600;color:#E8503A;text-decoration:none">Pelajari lebih lanjut</a></div></article>
+</div>
+<div class="rv" style="margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;font-size:14px;font-weight:600">
+<span style="color:#5A6B82;font-weight:500;padding:9px 4px">Jurusan lain:</span>
+<span style="display:flex;align-items:center;gap:8px;background:#F7F9FC;border:1px solid #E6EBF2;border-radius:999px;padding:6px 14px 6px 6px"><img src="{{FOTO}}asli-olah/foodprod.jpg" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover">Food Production</span>
+<span style="display:flex;align-items:center;gap:8px;background:#F7F9FC;border:1px solid #E6EBF2;border-radius:999px;padding:6px 14px 6px 6px"><img src="{{FOTO}}asli-olah/frontoffice.jpg" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover">Front Office</span>
+<span style="display:flex;align-items:center;gap:8px;background:#F7F9FC;border:1px solid #E6EBF2;border-radius:999px;padding:6px 14px 6px 6px"><img src="{{FOTO}}asli-olah/barista.jpg" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover">Barista</span>
+</div>
+</div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section id="keunggulan" style="max-width:1200px;margin:0 auto;padding:80px 24px">
+<div class="rv" style="text-align:center"><p style="margin:0;font-size:13px;font-weight:600;color:#E8503A">Keunggulan lembaga</p><h2 style="margin:8px 0 0;font-size:clamp(26px,2.4vw,34px);line-height:1.2;font-weight:700">Pusat pelatihan pariwisata terpadu</h2></div>
+<div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+<div class="rv card" style="background:#FFFFFF;border-radius:20px;padding:26px;border:1px solid #E6EBF2"><div class="fl" style="width:58px;height:58px;border-radius:16px;background:#FDEEEB;display:flex;align-items:center;justify-content:center"><img src="{{FOTO}}lama/ic-mockup.png" alt="" style="width:38px;height:auto"></div><h3 style="margin:18px 0 8px;font-size:17px;font-weight:700">Fasilitas mock-up bintang 5</h3><p style="margin:0;font-size:14px;line-height:1.6;color:#5A6B82">Praktik langsung di lab yang menyerupai kamar suite kapal pesiar dan restoran mewah.</p></div>
+<div class="rv card" style="background:#FFFFFF;border-radius:20px;padding:26px;border:1px solid #E6EBF2"><div class="fl2" style="width:58px;height:58px;border-radius:16px;background:#EAF0F8;display:flex;align-items:center;justify-content:center"><img src="{{FOTO}}lama/ic-english.png" alt="" style="width:32px;height:auto"></div><h3 style="margin:18px 0 8px;font-size:17px;font-weight:700">Intensive English Class</h3><p style="margin:0;font-size:14px;line-height:1.6;color:#5A6B82">Fokus 70% simulasi roleplay komunikasi guest handling untuk tes wawancara user.</p></div>
+<div class="rv card" style="background:#FFFFFF;border-radius:20px;padding:26px;border:1px solid #E6EBF2"><div class="fl" style="width:58px;height:58px;border-radius:16px;background:#FDEEEB;display:flex;align-items:center;justify-content:center"><img src="{{FOTO}}lama/ic-penyaluran.png" alt="" style="width:26px;height:auto"></div><h3 style="margin:18px 0 8px;font-size:17px;font-weight:700">Pendampingan penyaluran</h3><p style="margin:0;font-size:14px;line-height:1.6;color:#5A6B82">Kemitraan langsung dengan Manning Agency resmi bersertifikat SIUPPAK dari pemerintah.</p></div>
+<div class="rv card" style="background:#FFFFFF;border-radius:20px;padding:26px;border:1px solid #E6EBF2"><div class="fl2" style="width:58px;height:58px;border-radius:16px;background:#EAF0F8;display:flex;align-items:center;justify-content:center"><img src="{{FOTO}}lama/ic-dokumen.png" alt="" style="width:40px;height:auto"></div><h3 style="margin:18px 0 8px;font-size:17px;font-weight:700">Bimbingan dokumen</h3><p style="margin:0;font-size:14px;line-height:1.6;color:#5A6B82">Persiapan CV, dokumen lamaran, dan administrasi untuk magang hingga penempatan kerja.</p></div>
+</div>
+</section>
+
+<!-- FASILITAS -->
+<section id="fasilitas" style="background:#0F2B4C;color:#FFFFFF">
+<div style="max-width:1200px;margin:0 auto;padding:80px 24px">
+<div class="rv" style="text-align:center;max-width:640px;margin:0 auto"><p style="margin:0;font-size:13px;font-weight:600;color:#FF8A75">Fasilitas kampus</p><h2 style="margin:8px 0 0;font-size:clamp(26px,2.4vw,34px);line-height:1.2;font-weight:700;color:#FFFFFF">Kampus eduwisata dengan lingkungan berbahasa Inggris</h2><p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#C9D5E6">Belajar dan praktik di kampus Baros, Sukabumi, lengkap dengan fasilitas pendukung untuk latihan kerja hotel dan kapal pesiar.</p></div>
+<div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px"><figure class="rv card" style="margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5"><div class="zc" style="position:absolute;inset:0"><img src="{{FOTO}}asli-olah/f-gedung3.jpg" alt="Gedung kampus Global Hospitality Sukabumi dengan taman dan kolam" style="width:100%;height:100%;object-fit:cover;display:block"></div><figcaption style="position:absolute;left:12px;right:12px;bottom:12px;background:rgba(15,43,76,.78);color:#FFFFFF;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600">Gedung kampus</figcaption></figure><figure class="rv card" style="margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5"><div class="zc" style="position:absolute;inset:0"><img src="{{FOTO}}asli-olah/f-resepsionis.jpg" alt="Meja resepsionis kampus Global Hospitality Sukabumi" style="width:100%;height:100%;object-fit:cover;display:block"></div><figcaption style="position:absolute;left:12px;right:12px;bottom:12px;background:rgba(15,43,76,.78);color:#FFFFFF;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600">Ruang resepsionis</figcaption></figure><figure class="rv card" style="margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5"><div class="zc" style="position:absolute;inset:0"><img src="{{FOTO}}asli-olah/f-gor.jpg" alt="Lapangan bulu tangkis di GOR kampus" style="width:100%;height:100%;object-fit:cover;display:block"></div><figcaption style="position:absolute;left:12px;right:12px;bottom:12px;background:rgba(15,43,76,.78);color:#FFFFFF;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600">GOR</figcaption></figure><figure class="rv card" style="margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5"><div class="zc" style="position:absolute;inset:0"><img src="{{FOTO}}asli-olah/f-kolam.jpg" alt="Kolam renang kampus dengan latar pegunungan" style="width:100%;height:100%;object-fit:cover;display:block"></div><figcaption style="position:absolute;left:12px;right:12px;bottom:12px;background:rgba(15,43,76,.78);color:#FFFFFF;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600">Kolam renang</figcaption></figure></div>
+<div class="rv" style="margin-top:28px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px"><span style="padding:8px 4px;font-size:14px;color:#C9D5E6">Fasilitas lain:</span><span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-size:14px">Ruang kelas</span><span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-size:14px">Lab praktik kitchen</span><span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-size:14px">Lab housekeeping</span><span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-size:14px">Hotel</span><span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-size:14px">Restoran</span><span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-size:14px">Cafe</span><span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-size:14px">Sarana olahraga</span><span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-size:14px">Masjid</span><span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-size:14px">Area parkir luas</span></div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section style="background:#FFFFFF">
+<div style="max-width:860px;margin:0 auto;padding:80px 24px">
+<div class="rv" style="text-align:center"><p style="margin:0;font-size:13px;font-weight:600;color:#E8503A">Informasi tambahan</p><h2 style="margin:8px 0 0;font-size:clamp(26px,2.4vw,34px);line-height:1.2;font-weight:700">Pertanyaan seputar karir kapal pesiar</h2></div>
+<div class="rv" style="margin-top:32px;display:flex;flex-direction:column;gap:10px">
+<details class="fq" open><summary>Apa syarat utama berkarir di kapal pesiar?<span class="fi" aria-hidden="true">+</span></summary><p>Kesiapan fisik (termasuk lulus uji medis standar pelaut), kemampuan berkomunikasi dalam bahasa Inggris hospitality, serta kompetensi teknis departemen. Usia peserta 18–30 tahun.</p></details><details class="fq"><summary>Berapa besaran gaji kru kapal pesiar pemula?<span class="fi" aria-hidden="true">+</span></summary><p>Gaji dibayar dalam USD atau Euro, dengan makan dan kabin ditanggung operator kapal. Besarannya mengikuti posisi dan perusahaan.</p></details><details class="fq"><summary>Apakah lulusan LPK pasti disalurkan berangkat?<span class="fi" aria-hidden="true">+</span></summary><p>Kami mendampingi sampai proses penempatan. Keberangkatan tetap bergantung pada hasil seleksi dan lowongan yang tersedia, umumnya 2–6 bulan setelah lulus.</p></details><details class="fq"><summary>Apakah pendaftaran bisa diangsur?<span class="fi" aria-hidden="true">+</span></summary><p>Bisa. Ada biaya booking kuota untuk mengamankan kursi, lalu biaya pendidikan dicicil lewat SPP bulanan. Rinciannya dikirim admin lewat WhatsApp.</p></details><details class="fq"><summary>Harus sudah bisa bahasa Inggris?<span class="fi" aria-hidden="true">+</span></summary><p>Tidak. Pelatihan dimulai dari nol lewat tiga level: General English, English Hotel Conversation, dan English for Interview.</p></details>
+</div>
+</div>
+</section>
+
+<!-- GALERI -->
+<section style="padding:80px 0">
+<div style="max-width:1200px;margin:0 auto;padding:0 24px">
+<div class="rv" style="text-align:center"><p style="margin:0;font-size:13px;font-weight:600;color:#E8503A">Galeri kegiatan</p><h2 style="margin:8px 0 0;font-size:clamp(26px,2.4vw,34px);line-height:1.2;font-weight:700">Kegiatan siswa GHS</h2><p style="margin:10px auto 0;font-size:15px;line-height:1.6;color:#5A6B82;max-width:560px">Foto asli siswa kami saat praktik, kunjungan kapal pesiar, hingga berangkat magang ke luar negeri.</p></div>
+<div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+<div class="rv" style="display:flex;flex-direction:column;gap:14px"><div class="ph" role="button" tabindex="0" aria-label="Lihat foto besar: Siswa berseragam di lobby kampus" data-g="0" style="height:300px;cursor:zoom-in"><img src="{{FOTO}}asli-olah/angkatan.jpg" alt="Siswa berseragam di lobby kampus" style="width:100%;height:100%;object-fit:cover;display:block"><span>Siswa berseragam di lobby kampus</span></div><div class="ph" role="button" tabindex="0" aria-label="Lihat foto besar: Praktik front office" data-g="1" style="height:200px;cursor:zoom-in"><img src="{{FOTO}}asli-olah/frontoffice.jpg" alt="Praktik front office" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block"><span>Praktik front office</span></div></div>
+<div class="rv" style="display:flex;flex-direction:column;gap:14px"><div class="ph" role="button" tabindex="0" aria-label="Lihat foto besar: Siswa GHS belajar food production di kelas" data-g="2" style="height:200px;cursor:zoom-in"><img src="{{FOTO}}asli-olah/belajar.jpg" alt="Siswa GHS belajar food production di kelas" style="width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block"><span>Suasana belajar di kelas</span></div><div class="ph" role="button" tabindex="0" aria-label="Lihat foto besar: Siswi GHS di bandara berangkat magang" data-g="3" style="height:300px;cursor:zoom-in"><img src="{{FOTO}}asli-olah/magang.jpg" alt="Siswi GHS di bandara berangkat magang" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"><span>Keberangkatan siswa magang</span></div></div>
+<div class="rv" style="display:flex;flex-direction:column;gap:14px"><div class="ph" role="button" tabindex="0" aria-label="Lihat foto besar: Pemberangkatan internship siswa GHS ke Thailand" data-g="4" style="height:300px;cursor:zoom-in"><img src="{{FOTO}}asli-olah/thai2.jpg" alt="Pemberangkatan internship siswa GHS ke Thailand" style="width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block"><span>Pemberangkatan ke Thailand</span></div><div class="ph" role="button" tabindex="0" aria-label="Lihat foto besar: Praktik dapur food production" data-g="5" style="height:200px;cursor:zoom-in"><img src="{{FOTO}}asli-olah/foodprod.jpg" alt="Praktik dapur food production" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block"><span>Praktik dapur bersama chef</span></div></div>
+<div class="rv" style="display:flex;flex-direction:column;gap:14px"><div class="ph" role="button" tabindex="0" aria-label="Lihat foto besar: Tim GHS dan siswa di kantor PT MCSI, Grup Humpuss" data-g="6" style="height:200px;cursor:zoom-in"><img src="{{FOTO}}asli-olah/mcsi.jpg" alt="Tim GHS dan siswa di kantor PT MCSI, Grup Humpuss" style="width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block"><span>Di kantor PT MCSI, Grup Humpuss</span></div><div class="ph" role="button" tabindex="0" aria-label="Lihat foto besar: Praktik housekeeping" data-g="7" style="height:300px;cursor:zoom-in"><img src="{{FOTO}}asli-olah/hk.jpg" alt="Praktik housekeeping" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block"><span>Praktik housekeeping</span></div></div>
+</div>
+</div>
+</section>
+
+<!-- ARTIKEL -->
+<section id="artikel" style="background:#FFFFFF">
+<div style="max-width:1200px;margin:0 auto;padding:80px 24px">
+<div class="rv" style="text-align:center"><p style="margin:0;font-size:13px;font-weight:600;color:#E8503A">Wawasan &amp; artikel</p><h2 style="margin:8px 0 0;font-size:clamp(26px,2.4vw,34px);line-height:1.2;font-weight:700">Insight terbaru seputar karir hospitality</h2><p style="margin:10px auto 0;font-size:15px;line-height:1.6;color:#5A6B82;max-width:560px">Tips, panduan, dan cerita nyata seputar dunia perhotelan dan kapal pesiar dari tim Global Hospitality Sukabumi.</p></div>
+<!--GHS_ARTIKEL-->
+<div style="margin-top:28px;text-align:center"><a href="https://kerjakeluarnegeri.com/blog/" style="display:inline-block;border:1.5px solid #0F2B4C;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:600;text-decoration:none">Lihat semua artikel</a></div>
+</div>
+</section>
+
+<!-- CTA -->
+<section id="kontak" style="background:linear-gradient(135deg,#0F2B4C,#1C3F6B);color:#FFFFFF;position:relative;overflow:hidden">
+<div aria-hidden="true" style="position:absolute;left:-80px;bottom:-120px;width:320px;height:320px;border-radius:50%;background:rgba(232,80,58,.25)"></div>
+<div aria-hidden="true" class="fl" style="position:absolute;right:8%;top:30px;width:120px;height:120px;border-radius:50%;border:2px dashed rgba(255,255,255,.25)"></div>
+<div class="rv" style="position:relative;max-width:760px;margin:0 auto;padding:80px 24px;text-align:center">
+<h2 style="margin:0;font-size:clamp(26px,2.6vw,36px);line-height:1.2;font-weight:700">Ambil kesempatanmu keliling dunia sekarang</h2>
+<p style="margin:14px 0 26px;font-size:16px;line-height:1.65;color:#D3DDEB">Masih bingung mulai dari mana? Yuk, ngobrol santai dengan tim konselor kami untuk bantu rencanakan masa depanmu.</p>
+<a href="https://wa.me/628119112025?text=Halo%20GHS%2C%20saya%20mau%20info%20program%20perhotelan" style="display:inline-block;background:#25D366;color:#FFFFFF;text-decoration:none;font-weight:600;padding:15px 28px;border-radius:999px;font-size:16px">Chat WhatsApp sekarang</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#0A1F38;color:#B9C6D8">
+<div style="max-width:1200px;margin:0 auto;padding:56px 24px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;font-size:14px;line-height:1.7">
+<div style="grid-column:span 1"><img src="{{FOTO}}lama/logo.png" alt="Logo Global Hospitality" style="width:60px;height:38px;object-fit:contain"><h3 style="margin:12px 0 6px;font-size:17px;color:#FFFFFF">Global Hospitality Sukabumi</h3><p style="margin:0">Bagian dari Pilarmas Grup. Menjembatani generasi muda menuju karir di industri perhotelan dan kapal pesiar.</p></div>
+<div><h4 style="margin:0 0 10px;font-family:Outfit;font-size:15px;color:#FFFFFF">Navigasi</h4><a href="https://kerjakeluarnegeri.com/tentang/" style="display:block;text-decoration:none">Tentang Kami</a><a href="#jurusan" style="display:block;text-decoration:none">Program</a><a href="#fasilitas" style="display:block;text-decoration:none">Fasilitas</a><a href="https://kerjakeluarnegeri.com/karir/" style="display:block;text-decoration:none">Karir</a><a href="https://kerjakeluarnegeri.com/pendaftaran/" style="display:block;text-decoration:none">Pendaftaran</a></div>
+<div><h4 style="margin:0 0 10px;font-family:Outfit;font-size:15px;color:#FFFFFF">Kontak</h4><a href="https://wa.me/628119112025?text=Halo%20GHS%2C%20saya%20mau%20info%20program%20perhotelan" style="display:block;text-decoration:none">WhatsApp: +62-811-911-2025</a><a href="https://www.instagram.com/globalhospitality.smi/" style="display:block;text-decoration:none">Instagram: @globalhospitality.smi</a><span style="display:block">Jl. Baros Jembatan Merah, Kota Sukabumi 43165</span><a href="https://kerjakeluarnegeri.com/kontak/" style="display:inline-block;margin-top:6px;color:#FF8A75;font-weight:600;text-decoration:none">Lihat kontak lengkap</a></div>
+<div><h4 style="margin:0 0 10px;font-family:Outfit;font-size:15px;color:#FFFFFF">Legalitas</h4><span style="display:block">SK Kemenkumham No. AHU-0019237.AH.01.04 Tahun 2022</span><span style="display:block;margin-top:4px">Rekomendasi Disnaker No. TK.03.02/246/Disnaker/2022</span></div>
+</div>
+<p style="margin:0;border-top:1px solid rgba(255,255,255,.08);padding:18px 24px;text-align:center;font-size:13px">© 2026 Global Hospitality Sukabumi, bagian dari Pilarmas Grup.</p>
+</footer>
+
+<a class="wa" href="https://wa.me/628119112025?text=Halo%20GHS%2C%20saya%20mau%20info%20program%20perhotelan" aria-label="Chat WhatsApp" style="position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;z-index:6"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="#FFF" stroke-width="1.8" stroke-linejoin="round"></path><path d="M9 8.5c.3 2.6 2.4 5.2 5.5 6.4l1.2-1.3-1.8-1-1 .8c-1-.5-1.9-1.4-2.4-2.4l.8-1-1-1.8z" fill="#FFF"></path></svg></a>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto galeri" hidden><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption><div class="lbb"><button type="button" id="lbp">Sebelumnya</button><button type="button" id="lbn">Berikutnya</button><button type="button" id="lbx">Tutup</button></div></figure></div>
+</div>
+</div>
+<script>
+(function(){
+var G=[].slice.call(document.querySelectorAll('.ph[data-g]')),lb=document.getElementById('lb'),im=document.getElementById('lbi'),cp=document.getElementById('lbc'),cur=0;
+function show(i){cur=(i+G.length)%G.length;var t=G[cur].querySelector('img');im.src=t.src;im.alt=t.alt;cp.textContent=t.alt;lb.hidden=false;document.getElementById('lbx').focus();}
+function hide(){lb.hidden=true;if(G[cur])G[cur].focus();}
+G.forEach(function(el,i){el.addEventListener('click',function(){show(i)});el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}});});
+document.getElementById('lbp').onclick=function(e){e.stopPropagation();show(cur-1)};
+document.getElementById('lbn').onclick=function(e){e.stopPropagation();show(cur+1)};
+document.getElementById('lbx').onclick=function(e){e.stopPropagation();hide()};
+lb.addEventListener('click',function(e){if(e.target===lb)hide()});
+document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+[].forEach.call(document.querySelectorAll('.fq'),function(d){d.addEventListener('toggle',function(){if(d.open)[].forEach.call(document.querySelectorAll('.fq'),function(o){if(o!==d)o.open=false})})});
+var mm=document.querySelector('.mm');if(mm)[].forEach.call(mm.querySelectorAll('a'),function(a){a.addEventListener('click',function(){mm.open=false})});
+function cookieLang(){var m=document.cookie.match(/googtrans=\/[a-z-]+\/([a-z-]+)/i);return m?m[1]:'id';}
+function mark(l){[].forEach.call(document.querySelectorAll('.lg'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===l?'true':'false')})}
+mark(cookieLang());
+[].forEach.call(document.querySelectorAll('.lg'),function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-l');mark(l);
+ if(typeof window.doGTranslate==='function'){window.doGTranslate('id|'+l);return;}
+ var v=l==='id'?'':'/id/'+l;var d=location.hostname.replace(/^www\./,'');
+ document.cookie='googtrans='+v+';path=/'+(v?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT');document.cookie='googtrans='+v+';path=/;domain=.'+d+(v?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT');location.reload();});});
+})();
+</script>
+<!--WP_FOOTER-->
+</body>
+</html>
