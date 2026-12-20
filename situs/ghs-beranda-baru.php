@@ -2,7 +2,7 @@
 /**
  * Plugin Name: GHS Beranda Baru
  * Description: Menampilkan beranda desain baru Global Hospitality Sukabumi (2026). Desain diambil dari GitHub vansmzim-commits/Web-GHS (situs/beranda.html). Admin: ?ghs_beranda=lihat untuk pratinjau, aktifkan / matikan untuk pasang atau kembali ke beranda Oxygen lama, segarkan untuk ambil desain terbaru.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: GHS
  */
 if (!defined('ABSPATH')) exit;
@@ -60,11 +60,47 @@ add_action('template_redirect', function () {
 	if ($a && $admin) {
 		if ($a === 'aktifkan') { update_option('ghsbb_aktif', 1); wp_safe_redirect(home_url('/')); exit; }
 		if ($a === 'matikan') { update_option('ghsbb_aktif', 0); wp_safe_redirect(home_url('/')); exit; }
-		if ($a === 'segarkan') { delete_transient('ghsbb_html'); ghsbb_html(true); wp_safe_redirect(home_url('/?ghs_beranda=lihat')); exit; }
+		if ($a === 'segarkan') { delete_transient('ghsbb_html'); delete_transient('ghsbb_kerangka'); ghsbb_kerangka(); ghsbb_html(true); wp_safe_redirect(home_url('/?ghs_beranda=lihat')); exit; }
 		if ($a === 'lihat') { if (ghsbb_tampil()) exit; }
 	}
 	if (get_option('ghsbb_aktif') && is_front_page() && !is_paged() && !isset($_GET['s']) && !isset($_GET['p']) && !isset($_GET['page_id'])) {
 		if (ghsbb_tampil()) exit;
 	}
+}, 1);
+
+/* Kerangka (header + footer baru) di semua halaman lain */
+function ghsbb_kerangka() {
+	$c = get_transient('ghsbb_kerangka');
+	if ($c) return $c;
+	$r = wp_remote_get('https://raw.githubusercontent.com/vansmzim-commits/Web-GHS/main/situs/kerangka.html', array('timeout' => 20));
+	if (!is_wp_error($r) && wp_remote_retrieve_response_code($r) == 200) {
+		$b = wp_remote_retrieve_body($r);
+		if (strpos($b, '<!--BAGIAN:selesai-->') !== false) {
+			$b = str_replace('{{FOTO}}', ghsbb_foto(), $b);
+			update_option('ghsbb_kerangka_cadangan', $b, false);
+			set_transient('ghsbb_kerangka', $b, HOUR_IN_SECONDS * 6);
+			return $b;
+		}
+	}
+	return get_option('ghsbb_kerangka_cadangan', '');
+}
+function ghsbb_bagian($nama) {
+	$k = ghsbb_kerangka();
+	if (!$k) return '';
+	$a = strpos($k, '<!--BAGIAN:' . $nama . '-->');
+	if ($a === false) return '';
+	$a += strlen('<!--BAGIAN:' . $nama . '-->');
+	$b = strpos($k, '<!--BAGIAN:', $a);
+	return $b === false ? substr($k, $a) : substr($k, $a, $b - $a);
+}
+function ghsbb_pakai_kerangka() {
+	return get_option('ghsbb_aktif') && !is_admin() && !is_front_page() && !wp_doing_ajax() && !is_feed() && !isset($_GET['breakdance']) && !isset($_GET['oxygen']) && !isset($_GET['breakdance_iframe']);
+}
+add_action('wp_head', function () { if (ghsbb_pakai_kerangka()) echo ghsbb_bagian('head'); }, 99);
+add_action('wp_body_open', function () { if (ghsbb_pakai_kerangka()) echo ghsbb_bagian('header'); }, 1);
+add_action('wp_footer', function () {
+	if (!ghsbb_pakai_kerangka()) return;
+	echo '<template id="ghsbb-hdr">' . ghsbb_bagian('header') . '</template><script>(function(){if(!document.querySelector(".ghs-h")){var t=document.getElementById("ghsbb-hdr");document.body.insertBefore(t.content.cloneNode(true),document.body.firstChild);}})();</script>';
+	echo ghsbb_bagian('footer');
 }, 1);
 }
