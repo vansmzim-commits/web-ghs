@@ -1,5 +1,8 @@
 ---
-const { judul, aktif, label, h1, intro } = Astro.props;
+const { judul, aktif, h1, intro } = Astro.props;
+const foto = { index:'foodprod', tentang:'angkatan', program:'tablemanner', fasilitas:'f-kolam', karir:'magang', pendaftaran:'f-resepsionis', blog:'barista', kontak:'f-gedung' }[aktif];
+const lebar = { index:'angkatan', karir:'thai1', pendaftaran:'thai2', blog:'mcsi', kontak:'mitra', fasilitas:'mitra' }[aktif] ?? (aktif === 'program' ? 'tablemanner' : 'angkatan');
+const negara = ['MALAYSIA','TÜRKIYE','AUSTRALIA'];
 const wa = 'https://wa.me/628119112025?text=Halo%20GHS%2C%20saya%20mau%20info%20program%20perhotelan';
 const menu = [['index','Beranda'],['tentang','Tentang'],['program','Program'],['fasilitas','Fasilitas'],['karir','Karir'],['pendaftaran','Pendaftaran'],['blog','Blog'],['kontak','Kontak']];
 ---
@@ -9,9 +12,14 @@ const menu = [['index','Beranda'],['tentang','Tentang'],['program','Program'],['
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="gaya.css"></head><body>
 <header><div class="w"><a href="index.html"><img src="foto/lama/logo.png" alt="Global Hospitality Sukabumi"></a>
-<nav>{menu.map(([f,t]) => <a href={f + '.html'} aria-current={f === aktif ? 'page' : undefined}>{t}</a>)}</nav>
-<a class="tbl wa" href={wa}>Chat WA</a></div></header>
-<div class="hero"><div class="w"><p class="label">{label}</p><h1>{h1}</h1><p>{intro}</p><a class="tbl" href={wa}>Konsultasi gratis via WhatsApp</a></div></div>
+<nav class="lebar">{menu.map(([f,t]) => <a href={f + '.html'} aria-current={f === aktif ? 'page' : undefined}>{t}</a>)}</nav>
+<a class="tbl wa" href={wa}>Chat WA</a>
+<details class="menu"><summary>Menu</summary><nav>{menu.map(([f,t]) => <a href={f + '.html'} aria-current={f === aktif ? 'page' : undefined}>{t}</a>)}</nav></details></div></header>
+<div class={aktif === 'index' ? 'hero utama' : 'hero'}>
+<picture><source media="(min-width:800px)" srcset={`foto/asli-olah/${lebar}.jpg`}><img src={`foto/asli-olah/${foto}.jpg`} alt=""></picture>
+<div class="w"><h1>{h1}</h1><p>{intro}</p><a class="tbl wa" href={wa}>Konsultasi gratis via WhatsApp</a></div></div>
+{aktif === 'index' && <div class="w"><div class="papan"><p>Alumni GHS sudah magang &amp; kerja di</p>
+{negara.map((n,i) => <div class="baris" role="img" aria-label={n}>{[...n].map((h,j) => <i style={`--d:${i*.35+j*.06}s`}>{h}</i>)}</div>)}</div></div>}
 <main><slot /></main>
 <footer><div class="w grid"><div><h3>Global Hospitality Sukabumi</h3><p>Bagian dari Pilarmas Grup.</p></div>
 <div><h3>Kontak</h3><p>WhatsApp: <a href={wa}>0811-911-2025</a><br>globalhospitality.smi@gmail.com<br>Instagram: @globalhospitality.smi<br>Jl. Baros Jembatan Merah, Baros, Kota Sukabumi 43165<br>Senin–Jumat, 08.00–16.00 WIB</p></div>
