@@ -9,6 +9,7 @@ const ambil = (re) => (s.match(re) || [''])[0];
 s = s.replaceAll('Siswa berseragam di lobby kampus', 'Foto angkatan siswa GHS');
 export const kapal = `<section id="kapal" style="background:#FFFFFF"><div style="max-width:1100px;margin:0 auto;padding:52px 24px;text-align:center"><p style="margin:0;font-size:13px;font-weight:600;color:#E8503A">Kunjungan kapal pesiar</p><h2 style="margin:8px 0 16px;color:#0F2B4C">Siswa GHS naik ke kapal pesiar</h2><img class="kapal" src="foto/asli-olah/kapal.jpg" alt="Siswa dan tim GHS di dek kapal pesiar Westerdam"><p style="margin:12px 0 0;color:#5A6B82">Tur kapal pesiar Westerdam (Holland America Line) bersama Global Hospitality Sukabumi, 2023.</p></div></section>`;
 s = s.replace('<section id="jurusan"', kapal + '<section id="jurusan"');
+s = s.replace(/foto\/lama\/ic-(mockup|english|penyaluran|dokumen)\.png/g, 'foto/ikon/$1.svg');
 export const gayaAsli = [...s.matchAll(/<style[\s\S]*?<\/style>/g)].map(m => m[0]).join('\n')
   // Halaman selain beranda tidak punya galeri foto: lewati bagian itu supaya skrip lain tetap jalan.
   .replace("document.getElementById('lbp').onclick", "if(lb){document.getElementById('lbp').onclick")
