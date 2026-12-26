@@ -1,0 +1,10 @@
+---
+import D from '../layouts/Dasar.astro';
+import { artikel, tgl } from '../lib/data.js';
+export const getStaticPaths = () => artikel.map(a => ({ params: { slug: a.slug }, props: { a } }));
+const { a } = Astro.props;
+const teks = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&hellip;/g, '…').replace(/&amp;/g, '&').replace(/"/g, '&quot;');
+---
+<D judul={teks(a.judul)} aktif="blog" label={tgl(a.tanggal)} h1={teks(a.judul)} intro={teks(a.ringkas)}>
+<section><article class="w baca">{a.gambar && <img class="foto" src={a.gambar} alt="">}<Fragment set:html={a.isi} /></article></section>
+</D>

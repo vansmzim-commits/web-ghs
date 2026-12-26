@@ -76,3 +76,4 @@ body #kapal>div{padding-left:14px!important;padding-right:14px!important}
 .isi details[open] summary::after{content:"\00d7";background:#E8503A;color:#fff}
 .isi details p{margin:0!important;padding:0 20px 18px}
 .isi section#kapal{padding:0}
+.baca{max-width:760px}.baca img{max-width:100%;height:auto;border-radius:16px}.baca>.foto{margin-bottom:22px}.baca h2,.baca h3{text-align:left;color:#0F2B4C}.baca iframe{max-width:100%}

@@ -1,3 +1,4 @@
+import { pelacakan } from './data.js';
 // Desain asli diambil langsung dari situs/beranda.html, hanya tautan yang disesuaikan.
 import mentah from '../../../situs/beranda.html?raw';
 const halaman = ['tentang','program','fasilitas','karir','pendaftaran','blog','kontak'];
@@ -13,7 +14,7 @@ s = s.replace(/foto\/lama\/ic-(mockup|english|penyaluran|dokumen)\.png/g, 'foto/
 const batas = s.indexOf('<section id="kapal"');
 s = s.slice(0, batas) + s.slice(batas).replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" decoding="async" ');
 // Keterangan untuk Google, pratinjau tautan di WhatsApp, dan ikon tab.
-export const meta = (judul, ket) => `<meta name="description" content="${ket}"><meta property="og:type" content="website"><meta property="og:title" content="${judul}"><meta property="og:description" content="${ket}"><meta property="og:image" content="https://kerjakeluarnegeri.com/foto/asli-olah/angkatan.jpg"><meta name="theme-color" content="#0F2B4C"><link rel="icon" href="ikon-tab.png"><link rel="apple-touch-icon" href="ikon-tab.png">`;
+export const meta = (judul, ket) => `<meta name="description" content="${ket}"><meta property="og:type" content="website"><meta property="og:title" content="${judul}"><meta property="og:description" content="${ket}"><meta property="og:image" content="https://kerjakeluarnegeri.com/foto/asli-olah/angkatan.jpg"><meta name="theme-color" content="#0F2B4C"><link rel="icon" href="ikon-tab.png"><link rel="apple-touch-icon" href="ikon-tab.png">` + pelacakan;
 export const gayaAsli = [...s.matchAll(/<style[\s\S]*?<\/style>/g)].map(m => m[0]).join('\n')
   // Halaman selain beranda tidak punya galeri foto: lewati bagian itu supaya skrip lain tetap jalan.
   .replace("document.getElementById('lbp').onclick", "if(lb){document.getElementById('lbp').onclick")
