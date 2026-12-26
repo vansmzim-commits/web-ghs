@@ -29,6 +29,7 @@ for (const p of semua) {
   hasil.push({ slug: p.slug, tanggal: p.date.slice(0, 10), judul: p.title.rendered,
     ringkas: p.excerpt.rendered.replace(/<[^>]+>/g, '').trim().slice(0, 160), gambar: media ? await simpan(media) : '', isi });
 }
+await mkdir('src/data', { recursive: true });
 await writeFile('src/data/artikel.json', JSON.stringify(hasil));
 
 // Kode pelacakan iklan (Konektor / Meta) dari beranda lama ikut dibawa.
