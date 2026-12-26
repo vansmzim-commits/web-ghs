@@ -1,0 +1,19 @@
+---
+const { judul, aktif, label, h1, intro } = Astro.props;
+const wa = 'https://wa.me/628119112025?text=Halo%20GHS%2C%20saya%20mau%20info%20program%20perhotelan';
+const menu = [['index','Beranda'],['tentang','Tentang'],['program','Program'],['fasilitas','Fasilitas'],['karir','Karir'],['pendaftaran','Pendaftaran'],['blog','Blog'],['kontak','Kontak']];
+---
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{judul} | Global Hospitality Sukabumi</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gaya.css"></head><body>
+<header><div class="w"><a href="index.html"><img src="foto/lama/logo.png" alt="Global Hospitality Sukabumi"></a>
+<nav>{menu.map(([f,t]) => <a href={f + '.html'} aria-current={f === aktif ? 'page' : undefined}>{t}</a>)}</nav>
+<a class="tbl wa" href={wa}>Chat WA</a></div></header>
+<div class="hero"><div class="w"><p class="label">{label}</p><h1>{h1}</h1><p>{intro}</p><a class="tbl" href={wa}>Konsultasi gratis via WhatsApp</a></div></div>
+<main><slot /></main>
+<footer><div class="w grid"><div><h3>Global Hospitality Sukabumi</h3><p>Bagian dari Pilarmas Grup.</p></div>
+<div><h3>Kontak</h3><p>WhatsApp: <a href={wa}>0811-911-2025</a><br>globalhospitality.smi@gmail.com<br>Instagram: @globalhospitality.smi<br>Jl. Baros Jembatan Merah, Baros, Kota Sukabumi 43165<br>Senin–Jumat, 08.00–16.00 WIB</p></div>
+<div><h3>Legalitas</h3><p>SK Kemenkumham No. AHU-0019237.AH.01.04 Tahun 2022<br>Rekomendasi Disnaker No. TK.03.02/246/Disnaker/2022</p></div></div></footer>
+</body></html>
