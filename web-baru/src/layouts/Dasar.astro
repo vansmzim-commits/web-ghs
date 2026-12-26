@@ -1,5 +1,5 @@
 ---
-import { gayaAsli, kepala, kaki, skrip } from '../lib/asli.js';
+import { gayaAsli, kepala, kaki, skrip, meta } from '../lib/asli.js';
 const { judul, aktif, label, h1, intro } = Astro.props;
 const wa = 'https://wa.me/628119112025?text=Halo%20GHS%2C%20saya%20mau%20info%20program%20perhotelan';
 const kepalaAktif = kepala.replace(/ aria-current="page"/g, "").replaceAll(`href="${aktif}.html"`, `href="${aktif}.html" aria-current="page"`);
@@ -9,7 +9,7 @@ const kepalaAktif = kepala.replace(/ aria-current="page"/g, "").replaceAll(`href
 <title>{judul} | Global Hospitality Sukabumi</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <Fragment set:html={gayaAsli} />
-<link rel="stylesheet" href="gaya.css"><script is:inline src="bahasa.js" defer></script></head><body>
+<Fragment set:html={meta(judul + " | Global Hospitality Sukabumi", intro)} /><link rel="stylesheet" href="gaya.css"><script is:inline src="bahasa.js" defer></script></head><body>
 <div class="ghs-asli">
 <Fragment set:html={kepalaAktif} />
 <div class="judul"><p class="label">{label}</p><h1>{h1}</h1><p>{intro}</p></div>

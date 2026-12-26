@@ -1,8 +1,8 @@
 ---
-import { beranda } from '../lib/asli.js';
-const artikel = `<div class="artikel"><a href="https://kerjakeluarnegeri.com/bahasa-inggris-untuk-kerja-hotel-mulai-dari-nol-juga-bisa/"><img src="foto/asli-olah/belajar.jpg" alt=""><div><p>26 Desember 2026</p><h3>Bahasa Inggris untuk Kerja Hotel: Mulai dari Nol Juga Bisa</h3></div></a><a href="https://kerjakeluarnegeri.com/magang-hotel-luar-negeri-persiapan-sebelum-berangkat/"><img src="foto/asli-olah/magang.jpg" alt=""><div><p>24 Desember 2026</p><h3>Magang Hotel Luar Negeri: Persiapan Sebelum Berangkat</h3></div></a><a href="https://kerjakeluarnegeri.com/food-production-belajar-dapur-hotel-dari-nol/"><img src="foto/asli-olah/foodprod.jpg" alt=""><div><p>23 Desember 2026</p><h3>Food Production: Belajar Dapur Hotel dari Nol</h3></div></a></div>`;
+import { beranda, meta } from '../lib/asli.js';
+const artikel = `<div class="artikel"><a href="https://kerjakeluarnegeri.com/bahasa-inggris-untuk-kerja-hotel-mulai-dari-nol-juga-bisa/"><img loading="lazy" decoding="async" src="foto/asli-olah/belajar.jpg" alt=""><div><p>26 Desember 2026</p><h3>Bahasa Inggris untuk Kerja Hotel: Mulai dari Nol Juga Bisa</h3></div></a><a href="https://kerjakeluarnegeri.com/magang-hotel-luar-negeri-persiapan-sebelum-berangkat/"><img loading="lazy" decoding="async" src="foto/asli-olah/magang.jpg" alt=""><div><p>24 Desember 2026</p><h3>Magang Hotel Luar Negeri: Persiapan Sebelum Berangkat</h3></div></a><a href="https://kerjakeluarnegeri.com/food-production-belajar-dapur-hotel-dari-nol/"><img loading="lazy" decoding="async" src="foto/asli-olah/foodprod.jpg" alt=""><div><p>23 Desember 2026</p><h3>Food Production: Belajar Dapur Hotel dari Nol</h3></div></a></div>`;
 const html = beranda.replace('<!--GHS_ARTIKEL-->', artikel)
-  .replace('</head>', '<link rel="stylesheet" href="gaya.css"><script src="bahasa.js" defer></scr'+'ipt></head>')
+  .replace('</head>', meta('Global Hospitality Sukabumi', 'Pelatihan perhotelan & kapal pesiar di Sukabumi: 6 bulan pelatihan, 6 bulan magang, didampingi sampai proses penempatan kerja.') + '<link rel="stylesheet" href="gaya.css"><script src="bahasa.js" defer></scr'+'ipt></head>')
   .replace('<body', '<body data-asli');
 ---
 <Fragment set:html={html} />

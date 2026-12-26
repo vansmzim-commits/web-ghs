@@ -53,3 +53,26 @@ body footer h3,body footer h4{font-family:Outfit,system-ui,sans-serif!important}
 @media(max-width:420px){header .ghs-h>div,header>div{padding-left:14px!important;padding-right:14px!important;gap:8px!important}}
 div>img[src^="foto/ikon/"]{width:32px!important;height:32px!important}
 span>img[src^="foto/ikon/"]{width:24px!important;height:24px!important}
+
+/* Poles akhir */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+h1,h2,h3{text-wrap:balance}
+img{image-rendering:auto}
+.isi .w>h2+p{text-align:center;max-width:640px;margin-left:auto;margin-right:auto}
+@media(max-width:799px){.isi .dua>div{text-align:center}}
+@media(max-width:600px){
+body section>div[style*="padding:80px"],body section>div[style*="padding:52px"],body #kapal>div{padding-top:36px!important;padding-bottom:36px!important}
+.isi section{padding:36px 0}
+.w{padding:0 18px}
+body #kapal>div{padding-left:14px!important;padding-right:14px!important}
+.kapal{border-radius:16px}
+}
+@media(min-width:900px){.grid:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}}
+.peta{display:block;width:auto;height:40px;margin:0 0 10px}
+.isi details{padding:0;overflow:hidden}
+.isi summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px}
+.isi summary::-webkit-details-marker{display:none}
+.isi summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:#EAF0F8;display:grid;place-items:center;font-size:18px}
+.isi details[open] summary::after{content:"\00d7";background:#E8503A;color:#fff}
+.isi details p{margin:0!important;padding:0 20px 18px}
+.isi section#kapal{padding:0}
