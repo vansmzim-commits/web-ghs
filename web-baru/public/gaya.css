@@ -24,7 +24,7 @@ section{padding:30px 0} section.abu{background:var(--latar)}
 .kartu{border:1px solid #E6EBF2;border-radius:var(--r);overflow:hidden;background:#fff}
 .kartu>div{padding:14px 16px}
 /* Semua gambar berukuran sama di semua halaman */
-.foto{width:100%;aspect-ratio:16/10;object-fit:cover}
+.foto{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 15%}
 .dua{display:grid;gap:22px;align-items:center}
 @media(min-width:800px){.dua{grid-template-columns:1.2fr 1fr}}
 .dua .foto{border-radius:var(--r)}
